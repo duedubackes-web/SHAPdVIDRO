@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shape de Vidro - Bio-Performance V13</title>
+    <style>
+        :root {
+            --glass-cyan: #00e5ff;
+            --glass-blue: #004aeb;
+            --deep-black: #020202;
+            --gold: #d4af37;
+            --shopee-orange: #ee4d2d;
+            --surface: rgba(255, 255, 255, 0.08);
+            --border: rgba(255, 255, 255, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--deep-black); color: #f0f0f0; background-image: radial-gradient(circle at 50% 50%, #111 0%, #020202 100%); padding-bottom: 50px; }
+
+        /* ESTEIRA DE PRODUTOS */
+        .marquee-container { background: linear-gradient(90deg, var(--glass-blue), var(--glass-cyan)); color: white; padding: 12px 0; font-size: 0.7rem; font-weight: 900; text-transform: uppercase; overflow: hidden; white-space: nowrap; border-bottom: 2px solid var(--gold); position: sticky; top: 0; z-index: 100; }
+        .marquee-content { display: inline-block; animation: marquee 60s linear infinite; }
+        @keyframes marquee { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+        .marquee-content a { color: white; text-decoration: none; margin: 0 10px; border: 1px solid rgba(255,255,255,0.4); padding: 5px 12px; border-radius: 8px; background: rgba(0,0,0,0.2); }
+
+        .neural-messages { background: rgba(0, 229, 255, 0.05); color: var(--glass-cyan); text-align: center; padding: 15px; font-size: 0.85rem; font-weight: bold; border-bottom: 1px solid var(--border); text-transform: uppercase; }
+
+        .container { padding: 20px; max-width: 600px; margin: auto; }
+        .glass-card { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 25px; margin-bottom: 20px; backdrop-filter: blur(15px); }
+
+        h2 { font-size: 0.9rem; color: var(--glass-cyan); margin-bottom: 15px; text-transform: uppercase; letter-spacing: 2px; text-align: center; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+        label { font-size: 0.7rem; color: var(--gold); text-transform: uppercase; font-weight: 900; display: block; margin-bottom: 5px; }
+
+        input, select, button { width: 100%; padding: 16px; margin-bottom: 15px; border-radius: 14px; border: none; font-size: 1rem; }
+        input, select { background: rgba(0,0,0,0.7); color: white; border: 1px solid #333; }
+        button { background: linear-gradient(135deg, var(--glass-blue), var(--glass-cyan)); color: white; font-weight: 900; cursor: pointer; text-transform: uppercase; box-shadow: 0 4px 15px rgba(0, 229, 255, 0.3); }
+
+        /* TABELAS E GRIDS */
+        .spec-box { background: rgba(255,255,255,0.03); padding: 12px; border-radius: 12px; margin-bottom: 10px; border-left: 4px solid var(--glass-cyan); font-size: 0.8rem; }
+        .order-tag { background: var(--glass-cyan); color: #000; padding: 2px 6px; border-radius: 4px; font-weight: 900; font-size: 0.7rem; margin-right: 5px; }
+        .reflexao-box { font-style: italic; color: var(--gold); text-align: center; font-size: 0.9rem; margin-top: 10px; border: 1px dashed var(--gold); padding: 10px; border-radius: 10px; }
+
+        /* POPUP ULTRA RÁPIDO */
+        #popup-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.98); display: none; justify-content: center; align-items: center; z-index: 2000; }
+        .popup-box { background: #000; border: 2px solid var(--shopee-orange); padding: 30px; border-radius: 30px; text-align: center; width: 95%; max-width: 400px; }
+        .timer-ms { font-family: 'Courier New', monospace; color: var(--shopee-orange); font-size: 3.5rem; font-weight: 900; }
+
+        .hidden { display: none; }
+        .supp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="marquee-container">
+        <div class="marquee-content">
+            ✦ PROMOÇÃO ATIVA: 
+            <a href="https://s.shopee.com.br/8V5AlPhJIE">KIT EVOLUÇÃO</a> <a href="https://s.shopee.com.br/9ztyYCX0jp">ALPHA SUPPLEMENT</a> 
+            <a href="https://s.shopee.com.br/5AoinPlkYX">BIO-RECOVERY</a> <a href="https://s.shopee.com.br/9UxhxPa5B3">FORÇA BRUTA</a> 
+            <a href="https://s.shopee.com.br/4LFbnxNfnc">VITA-MAX</a> <a href="https://s.shopee.com.br/3LN4c9h6Oi">ELITE PACK</a> 
+            <a href="https://s.shopee.com.br/70GMywklfd">REGEN-X</a> <a href="https://s.shopee.com.br/7AZnBHqt6O">PRO-FUEL</a> 
+            <a href="https://s.shopee.com.br/7ppTyXFa6h">HYPER-DRIVE</a> <a href="https://s.shopee.com.br/2qQo1MYDCr">AMINO-PRO</a> 
+            <a href="https://s.shopee.com.br/2qQo1NXjtq">ZMA GOLD</a> <a href="https://s.shopee.com.br/10z9q4Cm0o">CREATINA PURE</a> 
+            <a href="https://s.shopee.com.br/3qJLDI993l">WHEY PEPTIDE</a>
+        </div>
+    </div>
+
+    <div class="neural-messages" id="random-msg">CONECTANDO AO SISTEMA SHAPE DE VIDRO...</div>
+
+    <div class="container">
+        <div class="glass-card" id="setup-card">
+            <h1 style="text-align: center; font-size: 1.5rem; margin-bottom: 20px; font-weight: 900; color: var(--glass-cyan);">BIO-ENGENHARIA V13</h1>
+            <label>Gênero</label>
+            <select id="gender"><option value="M">Masculino</option><option value="F">Feminino</option></select>
+            <label>Peso Corporal (kg)</label>
+            <input type="number" id="weight" placeholder="Ex: 80">
+            <label>Altura (cm)</label>
+            <input type="number" id="height" placeholder="Ex: 180">
+            <label>Meta de Performance</label>
+            <select id="stimulus"><option value="anaerobico">Massa e Força (Anaeróbico)</option><option value="aerobico">Queima e Definição (Aeróbico)</option></select>
+            <button onclick="gerarProtocoloV13()">ATIVAR EVOLUÇÃO AGORA</button>
+        </div>
+
+        <div id="result-area" class="hidden">
+            <div class="glass-card">
+                <h2>🧠 REFLEXÃO DE HOJE</h2>
+                <div id="msg-reflexao" class="reflexao-box"></div>
+            </div>
+
+            <div class="glass-card" style="text-align: center;">
+                <div id="animal-emoji" style="font-size: 4rem;"></div>
+                <div id="animal-name" style="font-size: 1.8rem; font-weight: 900; text-transform: uppercase;"></div>
+                <p id="biotipo-info" style="color: var(--gold); font-size: 0.8rem;"></p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px;">
+                    <div class="spec-box"><span>IMC TÉCNICO</span><br><strong id="res-imc"></strong></div>
+                    <div class="spec-box"><span>HIDRATAÇÃO/DIA</span><br><strong id="res-water"></strong></div>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <h2>🏋️ PROTOCOLO DE EXERCÍCIOS (A/B)</h2>
+                <div id="treino-content"></div>
+            </div>
+
+            <div class="glass-card">
+                <h2>🧪 QUADRO GERAL DE SUPLEMENTAÇÃO</h2>
+                <div id="supp-grid" class="supp-grid"></div>
+                <div style="margin-top: 15px;">
+                    <button style="background: var(--shopee-orange); font-size: 0.8rem;" onclick="window.open('https://s.shopee.com.br/8V5AlPhJIE', '_blank')">🛒 ADQUIRIR SUPLEMENTOS DA LISTA</button>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <h2>📈 TABELA DE PROGRESSÃO SALVA</h2>
+                <div id="evolution-display" style="font-size: 0.75rem; color: #888;"></div>
+            </div>
+
+            <button onclick="location.reload()" style="background: #111;">NOVA ATUALIZAÇÃO</button>
+        </div>
+    </div>
+
+    <div id="popup-overlay">
+        <div class="popup-box">
+            <p style="color: var(--shopee-orange); font-weight: 900; font-size: 1.2rem;">OFERTA INSTANTÂNEA!</p>
+            <p style="color: white; font-size: 0.8rem;">OS MELHORES SUPLEMENTOS PARA SEU NÍVEL</p>
+            <div class="timer-ms" id="timer-display">03:00</div>
+            <button style="background: var(--shopee-orange); border-radius: 10px; padding: 20px;" onclick="window.open('https://s.shopee.com.br/8V5AlPhJIE', '_blank')">IR PARA A LOJA AGORA</button>
+            <p id="close-text" class="hidden" onclick="closePopup()" style="color:#333; cursor:pointer; margin-top: 15px; font-size: 0.7rem;">Acessar meu Treino</p>
+        </div>
+    </div>
+
+<script>
+    const reflexoes = [
+        "A dor de hoje é a força de amanhã. Não pare agora.",
+        "Seu único limite é a sua mente. O corpo aguenta muito mais.",
+        "A constância vence o talento todos os dias. Mantenha o foco.",
+        "O Shape de Vidro é construído na disciplina, não na vontade.",
+        "Cada repetição te afasta do nível Grilo e te aproxima do Leão."
+    ];
+
+    const humorV13 = {
+        grilo: ["Grilo no modo de construção! Hora de hipertrofia.", "Foco em bater calorias, grilo. O lobo está chegando."],
+        lobo: ["Lobo alfa detectado! Estética e densidade máxima.", "Simetria perfeita é o foco do protocolo lobo."],
+        leao: ["Leão dominante! Força bruta e volume absoluto.", "O Rei da selva de ferro não aceita menos que o topo."]
+    };
+
+    function gerarProtocoloV13() {
+        const p = parseFloat(document.getElementById('weight').value);
+        const a = parseFloat(document.getElementById('height').value) / 100;
+        const g = document.getElementById('gender').value;
+        const stim = document.getElementById('stimulus').value;
+
+        if(!p || !a) return alert("Erro: Insira Peso e Altura!");
+
+        const imc = (p / (a * a)).toFixed(1);
+        let key, animal, biotipo, load;
+
+        if(imc < 21) { key="grilo"; animal=g==='M'?"GRILO":"GRILA"; biotipo="ECTOMORFO"; load=p*0.5; }
+        else if(imc < 27) { key="lobo"; animal=g==='M'?"LOBO":"LOBA"; biotipo="MESOMORFO"; load=p*0.7; }
+        else { key="leao"; animal=g==='M'?"LEÃO":"LEOA"; biotipo="ENDOMORFO"; load=p*0.9; }
+
+        document.getElementById('setup-card').classList.add('hidden');
+        document.getElementById('result-area').classList.remove('hidden');
+        document.getElementById('animal-emoji').innerText = key==='grilo'?'🦗':key==='lobo'?'🐺':'🦁';
+        document.getElementById('animal-name').innerText = "NÍVEL " + animal;
+        document.getElementById('biotipo-info').innerText = biotipo + " | ESTÍMULO: " + stim.toUpperCase();
+        document.getElementById('res-imc').innerText = imc;
+        document.getElementById('res-water').innerText = (p * 0.045).toFixed(1) + "L";
+        document.getElementById('msg-reflexao').innerText = reflexoes[Math.floor(Math.random() * reflexoes.length)];
+        document.getElementById('random-msg').innerText = humorV13[key][Math.floor(Math.random()*2)];
+
+        // TREINO COMPLETO REMASTERIZADO
+        const r = stim === 'anaerobico' ? "8-10 (Força)" : "15-20 (Resistência)";
+        document.getElementById('treino-content').innerHTML = `
+            <div class="spec-box"><span class="order-tag">1º</span> <strong>Supino/Agachamento</strong>: 4 séries de ${r}. Fibras brancas.</div>
+            <div class="spec-box"><span class="order-tag">2º</span> <strong>Remada/Leg Press</strong>: 4 séries de ${r}. Torque máximo.</div>
+            <div class="spec-box"><span class="order-tag">3º</span> <strong>Isolados (Braço/Panturra)</strong>: 3 séries de 12. Pumping.</div>
+        `;
+
+        // QUADRO BIOQUÍMICO AMPLIADO
+        document.getElementById('supp-grid').innerHTML = `
+            <div class="spec-box"><strong>Whey:</strong> ${Math.round(p*0.8)}g</div>
+            <div class="spec-box"><strong>Creatina:</strong> ${(p*0.07).toFixed(1)}g</div>
+            <div class="spec-box"><strong>Multivit:</strong> 1 cap/dia</div>
+            <div class="spec-box"><strong>Omega 3:</strong> 2g/dia</div>
+            <div class="spec-box"><strong>ZMA:</strong> Antes dormir</div>
+            <div class="spec-box"><strong>Beta-A:</strong> 3g pré-treino</div>
+        `;
+
+        salvarV13(p, imc, animal);
+    }
+
+    function salvarV13(p, imc, n) {
+        let h = JSON.parse(localStorage.getItem('sg_v13')) || [];
+        h.push({ data: new Date().toLocaleDateString(), p, imc, n });
+        if(h.length > 5) h.shift();
+        localStorage.setItem('sg_v13', JSON.stringify(h));
+        document.getElementById('evolution-display').innerHTML = h.map(i => `• ${i.data}: ${i.p}kg | ${i.n}<br>`).join('');
+    }
+
+    window.onload = function() {
+        setTimeout(() => {
+            document.getElementById('popup-overlay').style.display = 'flex';
+            let t = 300; // 3 segundos para ser rápido
+            const timer = setInterval(() => {
+                t--;
+                document.getElementById('timer-display').innerText = (t/100).toFixed(2);
+                if(t <= 0) { clearInterval(timer); document.getElementById('close-text').classList.remove('hidden'); }
+            }, 10);
+        }, 1000);
+    }
+    function closePopup() { document.getElementById('popup-overlay').style.display = 'none'; }
+</script>
+</body>
+</html>
